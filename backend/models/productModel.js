@@ -4,7 +4,7 @@ const productSchema = new Schema({
     name: { type: String, required: true },
     description: { type: String, required: true },
     price: { type: Number, required: true },
-    stock: { type: Boolean, default: true },
+    stock: { type: Number, default: true },
     category: { type: String, required: true },
     image: { type: String, required: true }
 }, { timestamps: true });

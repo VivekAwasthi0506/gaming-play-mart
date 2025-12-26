@@ -30,7 +30,7 @@ const AddProduct = () => {
         },
         onSubmit: (values, { resetForm }) => {
             console.log(values);
-            
+
             axios.post('http://localhost:5000/product/add', values)
                 .then(() => {
                     toast.success("Product Added Successfully!");
@@ -55,8 +55,9 @@ const AddProduct = () => {
             .then((result) => {
                 toast.success('Image uploaded successfully');
                 console.log(result.data);
-                setPreview(result.data.url);
-                setImageUrl(result.data.url);
+                // setPreview(result.data.url);
+                // setImageUrl(result.data.url);
+                productForm.setFieldValue('image', result.data.url);
             }).catch((err) => {
                 toast.error('Error while uploading image');
                 console.log(err);
@@ -152,7 +153,7 @@ const AddProduct = () => {
                         <label className="block text-sm mb-1 text-gray-700 dark:text-white">Image URL</label>
                         <input
                             type="file"
-                            // onChange={}
+                            onChange={upload}
                             className="w-full px-4 py-2 border rounded-lg"
                         />
                         {productForm.touched.image && productForm.errors.image && (
